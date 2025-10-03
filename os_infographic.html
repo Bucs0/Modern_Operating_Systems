@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.5">
+    <title>Operating Systems Infographic</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 30px 90px rgba(0,0,0,0.4);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            padding: 80px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -40%;
+            left: -5%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 10s ease-in-out infinite reverse;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-30px, -30px) scale(1.1); }
+        }
+        
+        .header h1 {
+            color: white;
+            font-size: 64px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            letter-spacing: -1px;
+        }
+        
+        .header .subtitle {
+            color: rgba(255,255,255,0.95);
+            font-size: 24px;
+            font-weight: 300;
+            position: relative;
+            z-index: 1;
+            letter-spacing: 1px;
+        }
+        
+        .header .emoji-banner {
+            margin-top: 30px;
+            font-size: 48px;
+            position: relative;
+            z-index: 1;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 70px 40px;
+        }
+        
+        .intro {
+            text-align: center;
+            margin-bottom: 70px;
+            padding: 0 20px;
+        }
+        
+        .intro h2 {
+            color: #0f2027;
+            font-size: 38px;
+            margin-bottom: 20px;
+            font-weight: 800;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .intro h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+        
+        .intro p {
+            color: #555;
+            font-size: 19px;
+            line-height: 2;
+            max-width: 900px;
+            margin: 30px auto 0;
+        }
+        
+        /* TIMELINE SECTION */
+        .timeline-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0 -40px 70px -40px;
+            padding: 70px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .timeline-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="2" cy="2" r="1" fill="white" opacity="0.1"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .timeline-section h2 {
+            color: white;
+            font-size: 42px;
+            text-align: center;
+            margin-bottom: 60px;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.3), rgba(255,255,255,0.8), rgba(255,255,255,0.3));
+            transform: translateX(-50%);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 50px;
+            width: 100%;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: auto;
+            margin-right: 50%;
+            padding-right: 50px;
+            text-align: right;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: 50%;
+            padding-left: 50px;
+        }
+        
+        .timeline-content {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            position: relative;
+            transition: all 0.4s ease;
+        }
+        
+        .timeline-content:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+        }
+        
+        .timeline-year {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 18px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            border: 5px solid white;
+            z-index: 2;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-year {
+            top: 30px;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-year {
+            top: 30px;
+        }
+        
+        .timeline-content h3 {
+            color: #0f2027;
+            font-size: 26px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+        
+        .timeline-content p {
+            color: #666;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+        
+        .timeline-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        /* OS CARDS SECTION */
+        .os-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 40px;
+            margin-bottom: 70px;
+        }
+        
+        .os-card {
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .os-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(90deg, var(--card-color-1), var(--card-color-2));
+        }
+        
+        .os-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, var(--card-color-1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .os-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 70px rgba(0,0,0,0.2);
+            border-color: var(--card-color-1);
+        }
+        
+        .os-card:hover::after {
+            opacity: 0.05;
+        }
+        
+        .os-card.windows {
+            --card-color-1: #0078d4;
+            --card-color-2: #00bcf2;
+        }
+        
+        .os-card.macos {
+            --card-color-1: #000000;
+            --card-color-2: #555555;
+        }
+        
+        .os-card.linux {
+            --card-color-1: #f7931e;
+            --card-color-2: #fdb913;
+        }
+        
+        .os-card.android {
+            --card-color-1: #3ddc84;
+            --card-color-2: #a4c639;
+        }
+        
+        .os-card.ios {
+            --card-color-1: #007aff;
+            --card-color-2: #5ac8fa;
+        }
+        
+        .os-card.chromeos {
+            --card-color-1: #4285f4;
+            --card-color-2: #34a853;
+        }
+        
+        .os-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 25px;
+            font-size: 52px;
+            background: linear-gradient(135deg, var(--card-color-1), var(--card-color-2));
+            color: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .os-card h3 {
+            color: #0f2027;
+            font-size: 30px;
+            margin-bottom: 15px;
+            font-weight: 800;
+            text-align: center;
+        }
+        
+        .os-card .category {
+            display: inline-block;
+            padding: 8px 20px;
+            background: linear-gradient(135deg, var(--card-color-1), var(--card-color-2));
+            color: white;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+        
+        .os-card p {
+            color: #555;
+            line-height: 1.9;
+            margin-bottom: 25px;
+            font-size: 15px;
+        }
+        
+        .features {
+            margin-top: 25px;
+        }
+        
+        .features h4 {
+            color: #0f2027;
+            font-size: 17px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .features ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .features li {
+            color: #666;
+            padding: 10px 0;
+            padding-left: 32px;
+            position: relative;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        .features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--card-color-1);
+            font-weight: bold;
+            font-size: 20px;
+        }
+        
+        /* COMPARISON SECTION */
+        .comparison {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 30px;
+            padding: 60px 50px;
+            margin-top: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .comparison::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        
+        .comparison h2 {
+            color: #0f2027;
+            font-size: 38px;
+            margin-bottom: 45px;
+            text-align: center;
+            font-weight: 800;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.12);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.18);
+        }
+        
+        .stat-card .number {
+            font-size: 48px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+        
+        .stat-card .label {
+            color: #555;
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 50px 40px;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 100%);
+            margin: 70px -40px 0 -40px;
+            color: white;
+        }
+        
+        .footer p {
+            color: rgba(255,255,255,0.9);
+            font-size: 16px;
+            line-height: 2;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .footer strong {
+            color: white;
+            font-weight: 700;
+        }
+        
+        @media (max-width: 968px) {
+            .timeline::before {
+                left: 30px;
+            }
+            
+            .timeline-item:nth-child(odd) .timeline-content,
+            .timeline-item:nth-child(even) .timeline-content {
+                margin-left: 80px;
+                margin-right: 0;
+                padding-left: 30px;
+                padding-right: 30px;
+                text-align: left;
+            }
+            
+            .timeline-year {
+                left: 30px !important;
+                transform: translateX(0) !important;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 42px;
+            }
+            
+            .header .subtitle {
+                font-size: 18px;
+            }
+            
+            .content {
+                padding: 50px 25px;
+            }
+            
+            .os-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline-section {
+                margin: 0 -25px 50px -25px;
+                padding: 50px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🖥️ OPERATING SYSTEMS 📱</h1>
+            <p class="subtitle">The Digital Foundation of Our Modern World</p>
+            <div class="emoji-banner">💻 🌐 ⚡ 🚀</div>
+        </div>
+        
+        <div class="content">
+            <div class="intro">
+                <h2>What is an Operating System?</h2>
+                <p>An operating system (OS) is the essential software that manages computer hardware and software resources, providing a platform for applications to run. It serves as the bridge between users and the computer's physical components, making technology accessible and functional in our everyday lives.</p>
+            </div>
+            
+            <!-- TIMELINE SECTION -->
+            <div class="timeline-section">
+                <h2>⏰ Evolution Timeline</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-year">1956</div>
+                        <div class="timeline-content">
+                            <div class="timeline-icon">🎯</div>
+                            <h3>First OS Created</h3>
+                            <p>GM-NAA I/O, the first operating system, was created for the IBM 704 computer. It introduced batch processing, allowing computers to automatically run jobs without manual intervention.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-year">1969</div>
+                        <div class="timeline-content">
+                            <div class="timeline-icon">🔧</div>
+                            <h3>UNIX Born</h3>
+                            <p>AT&T Bell Labs developed UNIX, a groundbreaking multi-user operating system. Its design principles influenced virtually every modern OS, including Linux, macOS, and Android.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-year">1985</div>
+                        <div class="timeline-content">
+                            <div class="timeline-icon">🪟</div>
+                            <h3>Windows 1.0</h3>
+                            <p>Microsoft launched Windows 1.0, introducing a graphical user interface to IBM PC users. This marked the beginning of Windows' journey to becoming the world's most popular desktop OS.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-year">1991</div>
+                        <div class="timeline-content">
+                            <div class="timeline-icon">🐧</div>
+                            <h3>Linux Released</h3>
+                            <p>Linus Torvalds released Linux as free, open-source software. Today, Linux powers everything from smartphones to supercomputers, becoming the backbone of the internet.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-year">2001</div>
+                        <div class="timeline-content">
+                            <div class="timeline-icon">🍎</div>
+                            <h3>Mac OS X</h3>
+                            <p>Apple introduced Mac OS X, combining elegant design with UNIX stability. This revolutionary OS transformed Apple computers into powerhouses for creative professionals worldwide.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-year">2007</div>
+                        <div class="timeline-content">
+                            <div class="timeline-icon">📱</div>
+                            <h3>iOS Launch</h3>
+                            <p>Apple unveiled iOS with the first iPhone, revolutionizing mobile computing. Touch-based interfaces and mobile apps became the new standard for smartphones globally.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-year">2008</div>
+                        <div class="timeline-content">
+                            <div class="timeline-icon">🤖</div>
+                            <h3>Android Emerges</h3>
+                            <p>Google launched Android, an open-source mobile OS based on Linux. It rapidly grew to dominate the global smartphone market with its flexibility and extensive device support.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-year">2011</div>
+                        <div class="timeline-content">
+                            <div class="timeline-icon">🌐</div>
+                            <h3>Chrome OS</h3>
+                            <p>Google introduced Chrome OS, a cloud-first operating system. Built for web-based computing, it prioritizes speed, simplicity, and security for modern workflows.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- OS CARDS SECTION -->
+            <div class="os-grid">
+                <div class="os-card windows">
+                    <div class="os-icon">🪟</div>
+                    <span class="category">Desktop OS</span>
+                    <h3>Windows</h3>
+                    <p>Microsoft's flagship operating system dominates the desktop and enterprise markets. Known for its user-friendly interface and extensive software compatibility, Windows powers billions of devices worldwide.</p>
+                    <div class="features">
+                        <h4>Key Features:</h4>
+                        <ul>
+                            <li>Intuitive graphical user interface</li>
+                            <li>Extensive software library</li>
+                            <li>Gaming and productivity focus</li>
+                            <li>Regular security updates</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="os-card macos">
+                    <div class="os-icon">🍎</div>
+                    <span class="category">Desktop OS</span>
+                    <h3>macOS</h3>
+                    <p>Apple's premium operating system for Mac computers emphasizes seamless integration, elegant design, and creative professional workflows. Built on Unix foundations, it offers stability and performance.</p>
+                    <div class="features">
+                        <h4>Key Features:</h4>
+                        <ul>
+                            <li>Sleek and refined interface</li>
+                            <li>Deep ecosystem integration</li>
+                            <li>Creative professional tools</li>
+                            <li>Unix-based architecture</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="os-card linux">
+                    <div class="os-icon">🐧</div>
+                    <span class="category">Desktop/Server OS</span>
+                    <h3>Linux</h3>
+                    <p>The open-source powerhouse that runs everything from smartphones to supercomputers. Linux offers unmatched flexibility, security, and customization options, making it the choice for developers and enterprises.</p>
+                    <div class="features">
+                        <h4>Key Features:</h4>
+                        <ul>
+                            <li>Open-source and free</li>
+                            <li>Highly customizable</li>
+                            <li>Superior security model</li>
+                            <li>Powers most web servers</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="os-card android">
+                    <div class="os-icon">🤖</div>
+                    <span class="category">Mobile OS</span>
+                    <h3>Android</h3>
+                    <p>Google's mobile operating system dominates the smartphone market globally. Based on Linux, Android offers an open ecosystem with millions of apps and extensive device compatibility across various manufacturers.</p>
+                    <div class="features">
+                        <h4>Key Features:</h4>
+                        <ul>
+                            <li>Largest mobile market share</li>
+                            <li>Customizable interface</li>
+                            <li>Vast app ecosystem</li>
+                            <li>Multi-device integration</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="os-card ios">
+                    <div class="os-icon">📱</div>
+                    <span class="category">Mobile OS</span>
+                    <h3>iOS</h3>
+                    <p>Apple's mobile operating system sets the standard for user experience and security on iPhone and iPad devices. Known for smooth performance, consistent updates, and a curated app marketplace.</p>
+                    <div class="features">
+                        <h4>Key Features:</h4>
+                        <ul>
+                            <li>Premium user experience</li>
+                            <li>Enhanced privacy features</li>
+                            <li>Seamless Apple ecosystem</li>
+                            <li>Consistent long-term support</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="os-card chromeos">
+                    <div class="os-icon">🌐</div>
+                    <span class="category">Cloud-Based OS</span>
+                    <h3>Chrome OS</h3>
+                    <p>Google's lightweight, cloud-centric operating system designed for simplicity and speed. Perfect for web-based workflows, Chrome OS powers Chromebooks popular in education and remote work environments.</p>
+                    <div class="features">
+                        <h4>Key Features:</h4>
+                        <ul>
+                            <li>Fast boot and performance</li>
+                            <li>Cloud-first approach</li>
+                            <li>Automatic updates</li>
+                            <li>Built-in security features</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- COMPARISON SECTION -->
+            <div class="comparison">
+                <h2>📊 Operating Systems by the Numbers</h2>
+                <div class="comparison-grid">
+                    <div class="stat-card">
+                        <div class="number">70%+</div>
+                        <div class="label">Android Mobile Market Share</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="number">1.5B+</div>
+                        <div class="label">Active Windows Users</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="number">96%</div>
+                        <div class="label">Web Servers Run Linux</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="number">100M+</div>
+                        <div class="label">Mac Computers in Use</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p><strong>Operating Systems</strong> are the invisible foundation of our digital world, enabling everything from communication and entertainment to business and scientific research. Understanding these platforms helps us appreciate the technology that shapes our daily lives and drives innovation forward.</p>
+        </div>
+    </div>
+</body>
+</html>
